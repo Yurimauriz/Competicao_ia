@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+/docs
+
+# submissoes geradas pelo script
+minha_submissao_final_*.csv
+
+# arquivo da competicao nao usado pelo codigo
+sample_submission.csv
+
+# material de estudo/apresentacao (fora do repo)
+APRESENTACAO.md
+GUIA_DE_ESTUDO.md
+RELATORIO.md
+ROTEIRO.md

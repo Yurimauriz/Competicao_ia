@@ -63,9 +63,8 @@ def _delecoes1(palavra):
 class IndiceVocabulario:
     """Vizinhança rápida (estilo SymSpell, profundidade 1 nos dois lados).
 
-    Cobre distâncias 0-2 na prática (inclui transposições); pares raros de
-    dupla substituição em posições distantes podem escapar — o LM de
-    caracteres cobre esses casos.
+    Cobre distâncias 0-2 na prática; pares raros de dupla substituição em
+    posições distantes podem escapar — o LM de caracteres cobre esses casos.
     """
 
     def __init__(self, vocab):
@@ -92,9 +91,10 @@ class IndiceVocabulario:
 
 
 class ModeloCaracteres:
-    """LM de n-gramas de caracteres com suavização add-alfa, treinado nas
-    palavras normais do corpus. Palavras-trocadilho (blends) têm sequências
-    de caracteres improváveis -> logprob média mais negativa."""
+    """LM de n-gramas de caracteres treinado nas palavras normais do corpus.
+    Palavras-trocadilho (blends) têm sequências de caracteres improváveis ->
+    logprob média mais negativa. 'alfa' é a suavização de Laplace, que evita
+    probabilidade zero para n-gramas inéditos."""
 
     def __init__(self, ordem=4, alfa=0.1):
         self.ordem = ordem
@@ -127,9 +127,8 @@ class ModeloCaracteres:
 
 
 def construir_vocabulario(dfs):
-    """Conta palavras normais: todo token com marcação labels[i] == 0.
-    (Nas frases label=0 todos os tokens são normais; nas label=1 os tokens
-    do trocadilho têm labels[i] == 1 e ficam de fora.)"""
+    """Conta só os tokens marcados como normais (labels[i] == 0); os tokens
+    do trocadilho vêm com labels[i] == 1 e ficam de fora."""
     contagens = Counter()
     for df in dfs:
         for toks, labs in zip(df["tokens"], df["labels"]):
@@ -155,9 +154,9 @@ NOMES_FEATURES = [
 
 
 def estranheza_lado(texto, texto_outro, vocab, indice, lm):
-    """Para um par de textos gêmeos: score de 'estranheza' das palavras que
-    SÓ existem em `texto`. No par H/N o lado com o trocadilho tende a ter a
-    palavra exclusiva mais estranha (OOV, perto de palavra real, caps, LM)."""
+    """Score de 'estranheza' das palavras que SÓ existem em `texto`. No par
+    de gêmeos, o lado com o trocadilho tende a ter a palavra exclusiva mais
+    estranha (OOV, perto de palavra real, caps, LM)."""
     def palavras_conteudo(t):
         out = {}
         for w in tokenizar(t):
